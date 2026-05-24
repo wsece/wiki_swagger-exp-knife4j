@@ -1,0 +1,369 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="zh-CN" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>常见问题 &mdash; swagger-exp-knife4j 文档</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=fa44fd50" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=93696a97" />
+
+  
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=7d86a446"></script>
+      <script src="../_static/doctools.js?v=9a2dae69"></script>
+      <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../_static/copybutton.js?v=f642de5d"></script>
+      <script src="../_static/translations.js?v=beaddf03"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="索引" href="../genindex.html" />
+    <link rel="search" title="搜索" href="../search.html" />
+    <link rel="next" title="swagger-exp-knife4j MCP 工具说明（供大模型 / 开发者）" href="mcp-tools.html" />
+    <link rel="prev" title="Web 报告站" href="web-report.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            swagger-exp-knife4j
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="搜索文档" aria-label="搜索文档" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="导航菜单">
+              <p class="caption" role="heading"><span class="caption-text">目录</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="introduction.html">项目概览</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="introduction.html#intro">介绍 {#intro}</a></li>
+<li class="toctree-l2"><a class="reference internal" href="introduction.html#features">特色 {#features}</a></li>
+<li class="toctree-l2"><a class="reference internal" href="introduction.html#architecture">项目架构 {#architecture}</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="introduction.html#id2">总体分层</a></li>
+<li class="toctree-l3"><a class="reference internal" href="introduction.html#id3">目录与职责</a></li>
+<li class="toctree-l3"><a class="reference internal" href="introduction.html#scan-single">扫描数据流（scan single）</a></li>
+<li class="toctree-l3"><a class="reference internal" href="introduction.html#mcp">报告与 MCP 数据流</a></li>
+<li class="toctree-l3"><a class="reference internal" href="introduction.html#id4">技术栈</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="introduction.html#limits">使用边界 {#limits}</a></li>
+<li class="toctree-l2"><a class="reference internal" href="introduction.html#relations">与相关项目关系 {#relations}</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="installation.html">安装与编译</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="installation.html#env">环境要求 {#env}</a></li>
+<li class="toctree-l2"><a class="reference internal" href="installation.html#clone">获取源码 {#clone}</a></li>
+<li class="toctree-l2"><a class="reference internal" href="installation.html#build">编译 {#build}</a></li>
+<li class="toctree-l2"><a class="reference internal" href="installation.html#verify">验证安装 {#verify}</a></li>
+<li class="toctree-l2"><a class="reference internal" href="installation.html#test">运行测试（可选） {#test}</a></li>
+<li class="toctree-l2"><a class="reference internal" href="installation.html#docker-docker">Docker 部署 {#docker}</a></li>
+<li class="toctree-l2"><a class="reference internal" href="installation.html#paths">数据文件位置 {#paths}</a></li>
+<li class="toctree-l2"><a class="reference internal" href="installation.html#install-faq">常见问题 {#install-faq}</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="docker.html">Docker 部署</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="docker.html#docker-env">环境要求 {#docker-env}</a></li>
+<li class="toctree-l2"><a class="reference internal" href="docker.html#docker-compose">一键启动报告站 {#docker-compose}</a></li>
+<li class="toctree-l2"><a class="reference internal" href="docker.html#docker-build">仅构建镜像 {#docker-build}</a></li>
+<li class="toctree-l2"><a class="reference internal" href="docker.html#docker-scan">在容器内执行扫描 {#docker-scan}</a></li>
+<li class="toctree-l2"><a class="reference internal" href="docker.html#docker-run-docker-run">仅用 docker run {#docker-run}</a></li>
+<li class="toctree-l2"><a class="reference internal" href="docker.html#docker-custom">自定义命令 {#docker-custom}</a></li>
+<li class="toctree-l2"><a class="reference internal" href="docker.html#docker-image">镜像说明 {#docker-image}</a></li>
+<li class="toctree-l2"><a class="reference internal" href="docker.html#docker-faq">常见问题 {#docker-faq}</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="tutorial.html">快速入门</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="tutorial.html#url-scan-url">第一步：扫描单个 URL {#scan-url}</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tutorial.html#result-view">第二步：结果查看 {#result-view}</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tutorial.html#batch">批量扫描 {#batch}</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tutorial.html#cookie-cookie-proxy">带 Cookie / 代理 {#cookie-proxy}</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tutorial.html#next">下一步阅读 {#next}</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="commands-scan.html">scan 扫描</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="commands-scan.html#structure">命令结构 {#structure}</a></li>
+<li class="toctree-l2"><a class="reference internal" href="commands-scan.html#scan-single-scan-single">scan single {#scan-single}</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="commands-scan.html#id1">功能</a></li>
+<li class="toctree-l3"><a class="reference internal" href="commands-scan.html#id2">示例</a></li>
+<li class="toctree-l3"><a class="reference internal" href="commands-scan.html#id3">子命令参数</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="commands-scan.html#scan-file-scan-file">scan file {#scan-file}</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="commands-scan.html#id4">功能</a></li>
+<li class="toctree-l3"><a class="reference internal" href="commands-scan.html#id5">目标文件格式</a></li>
+<li class="toctree-l3"><a class="reference internal" href="commands-scan.html#id6">示例</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="commands-scan.html#scan-scan-output">scan 共享参数：输出 {#scan-output}</a></li>
+<li class="toctree-l2"><a class="reference internal" href="commands-scan.html#scan-http-scan-http">scan 共享参数：HTTP {#scan-http}</a></li>
+<li class="toctree-l2"><a class="reference internal" href="commands-scan.html#scan-logging">全局日志参数（根命令） {#scan-logging}</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="commands-scan.html#pkg-log">日志分级（实现见 <code class="docutils literal notranslate"><span class="pre">pkg/log</span></code>）</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="commands-scan.html#id7">终端输出说明</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="commands-scan.html#info-q">进度行（Info，<code class="docutils literal notranslate"><span class="pre">-q</span></code> 隐藏）</a></li>
+<li class="toctree-l3"><a class="reference internal" href="commands-scan.html#scan-finished-q">最终摘要（<code class="docutils literal notranslate"><span class="pre">Scan</span> <span class="pre">Finished</span></code>，<code class="docutils literal notranslate"><span class="pre">-q</span></code> 仍显示）</a></li>
+<li class="toctree-l3"><a class="reference internal" href="commands-scan.html#id8">其它输出</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="commands-report.html">report 报告</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="commands-report.html#structure">命令结构 {#structure}</a></li>
+<li class="toctree-l2"><a class="reference internal" href="commands-report.html#report-report-shared">report 共享参数 {#report-shared}</a></li>
+<li class="toctree-l2"><a class="reference internal" href="commands-report.html#report-list-report-list">report list {#report-list}</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="commands-report.html#id1">功能</a></li>
+<li class="toctree-l3"><a class="reference internal" href="commands-report.html#id2">示例</a></li>
+<li class="toctree-l3"><a class="reference internal" href="commands-report.html#id3">前置条件</a></li>
+<li class="toctree-l3"><a class="reference internal" href="commands-report.html#id4">输出</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="commands-report.html#report-server-report-server">report server {#report-server}</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="commands-report.html#id5">功能</a></li>
+<li class="toctree-l3"><a class="reference internal" href="commands-report.html#id6">示例</a></li>
+<li class="toctree-l3"><a class="reference internal" href="commands-report.html#id7">参数</a></li>
+<li class="toctree-l3"><a class="reference internal" href="commands-report.html#id8">启动日志</a></li>
+<li class="toctree-l3"><a class="reference internal" href="commands-report.html#id9">相关文档</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="commands-mcp.html">mcp 服务</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="commands-mcp.html#start">启动 {#start}</a></li>
+<li class="toctree-l2"><a class="reference internal" href="commands-mcp.html#cursor-cursor">Cursor 配置示例 {#cursor}</a></li>
+<li class="toctree-l2"><a class="reference internal" href="commands-mcp.html#tools">工具一览 {#tools}</a></li>
+<li class="toctree-l2"><a class="reference internal" href="commands-mcp.html#contract">详细契约 {#contract}</a></li>
+<li class="toctree-l2"><a class="reference internal" href="commands-mcp.html#global-options">全局选项 {#global-options}</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="commands-version.html">version 版本</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="commands-version.html#abstract">摘要 {#abstract}</a></li>
+<li class="toctree-l2"><a class="reference internal" href="commands-version.html#usage">命令形式 {#usage}</a></li>
+<li class="toctree-l2"><a class="reference internal" href="commands-version.html#fields">输出字段 {#fields}</a></li>
+<li class="toctree-l2"><a class="reference internal" href="commands-version.html#build">与发布构建的关系 {#build}</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="smart-analysis.html">响应相似度分析</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="smart-analysis.html#abstract">摘要 {#abstract}</a></li>
+<li class="toctree-l2"><a class="reference internal" href="smart-analysis.html#terms">术语 {#terms}</a></li>
+<li class="toctree-l2"><a class="reference internal" href="smart-analysis.html#scope">系统边界 {#scope}</a></li>
+<li class="toctree-l2"><a class="reference internal" href="smart-analysis.html#spec-overview">功能规格总览 {#spec-overview}</a></li>
+<li class="toctree-l2"><a class="reference internal" href="smart-analysis.html#algorithms">算法说明 {#algorithms}</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="smart-analysis.html#normalize">4.1 响应体规范化 {#normalize}</a></li>
+<li class="toctree-l3"><a class="reference internal" href="smart-analysis.html#simhash-simhash">4.2 SimHash 指纹 {#simhash}</a></li>
+<li class="toctree-l3"><a class="reference internal" href="smart-analysis.html#db-grouping">4.3 入库分组 {#db-grouping}</a></li>
+<li class="toctree-l3"><a class="reference internal" href="smart-analysis.html#api-api-cluster">4.4 列表聚类（API）{#api-cluster}</a></li>
+<li class="toctree-l3"><a class="reference internal" href="smart-analysis.html#web-logic">4.5 列表排序与去重 {#web-logic}</a></li>
+<li class="toctree-l3"><a class="reference internal" href="smart-analysis.html#body-body-limits">4.6 详情区 body 限制 {#body-limits}</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="smart-analysis.html#fields">数据模型 {#fields}</a></li>
+<li class="toctree-l2"><a class="reference internal" href="smart-analysis.html#use-cases">典型用例 {#use-cases}</a></li>
+<li class="toctree-l2"><a class="reference internal" href="smart-analysis.html#limitations">限制与误差 {#limitations}</a></li>
+<li class="toctree-l2"><a class="reference internal" href="smart-analysis.html#api-go">程序接口（内部库）{#api-go}</a></li>
+<li class="toctree-l2"><a class="reference internal" href="smart-analysis.html#refs">参考文献与实现路径 {#refs}</a></li>
+<li class="toctree-l2"><a class="reference internal" href="smart-analysis.html#related">相关文档 {#related}</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="web-report.html">Web 报告站</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="web-report.html#overview">概述 {#overview}</a></li>
+<li class="toctree-l2"><a class="reference internal" href="web-report.html#layout">界面结构 {#layout}</a></li>
+<li class="toctree-l2"><a class="reference internal" href="web-report.html#table">中间栏：记录列表 {#table}</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="web-report.html#id1">3.1 列与表头排序</a></li>
+<li class="toctree-l3"><a class="reference internal" href="web-report.html#id2">3.2 工具栏</a></li>
+<li class="toctree-l3"><a class="reference internal" href="web-report.html#id3">3.3 数据来源</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="web-report.html#detail">右侧：报文详情 {#detail}</a></li>
+<li class="toctree-l2"><a class="reference internal" href="web-report.html#scan-tasks">扫描任务下发 {#scan-tasks}</a></li>
+<li class="toctree-l2"><a class="reference internal" href="web-report.html#knife4j-knife4j">Knife4j 集成 {#knife4j}</a></li>
+<li class="toctree-l2"><a class="reference internal" href="web-report.html#http-urls">HTTP 接口索引 {#urls}</a></li>
+<li class="toctree-l2"><a class="reference internal" href="web-report.html#workflow">推荐操作流程 {#workflow}</a></li>
+<li class="toctree-l2"><a class="reference internal" href="web-report.html#empty">异常与空状态 {#empty}</a></li>
+</ul>
+</li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">常见问题</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#install">安装与运行 {#install}</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#scan">扫描 {#scan}</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#web-web-report">Web 报告 {#web-report}</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#mcp-mcp">MCP {#mcp}</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#legal">合法与合规 {#legal}</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="mcp-tools.html">MCP 工具契约</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="mcp-tools.html#conventions">全局约定 {#conventions}</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mcp-tools.html#deps">工具依赖关系 {#deps}</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mcp-tools.html#swagger-scan-swagger-scan">swagger_scan {#swagger-scan}</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mcp-tools.html#swagger-list-hosts-swagger-list-hosts">swagger_list_hosts {#swagger-list-hosts}</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mcp-tools.html#swagger-list-sessions-swagger-list-sessions">swagger_list_sessions {#swagger-list-sessions}</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mcp-tools.html#source">代码位置 {#source}</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="module-development.html">模块开发与扩展</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="module-development.html#overview">扩展点总览 {#overview}</a></li>
+<li class="toctree-l2"><a class="reference internal" href="module-development.html#layout">目录与启用方式 {#layout}</a></li>
+<li class="toctree-l2"><a class="reference internal" href="module-development.html#deps">依赖与代码边界 {#deps}</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="module-development.html#go">允许使用的 Go 模块</a></li>
+<li class="toctree-l3"><a class="reference internal" href="module-development.html#id2">推荐放置代码的位置</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="module-development.html#scanhook-scan-hook">ScanHook：扫描流水线钩子 {#scan-hook}</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="module-development.html#id3">接口定义</a></li>
+<li class="toctree-l3"><a class="reference internal" href="module-development.html#scanphase">ScanPhase 枚举</a></li>
+<li class="toctree-l3"><a class="reference internal" href="module-development.html#scancontext">ScanContext 字段（按阶段可用）</a></li>
+<li class="toctree-l3"><a class="reference internal" href="module-development.html#pkg-scanner">相关数据类型（pkg/scanner）</a></li>
+<li class="toctree-l3"><a class="reference internal" href="module-development.html#id4">注册示例</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="module-development.html#scanwriter-scan-writer">ScanWriter：自定义扫描输出 {#scan-writer}</a></li>
+<li class="toctree-l2"><a class="reference internal" href="module-development.html#commandextension-cli-cli">CommandExtension：CLI 子命令 {#cli}</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="module-development.html#singleresult-json">SingleResult（JSON 友好）</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="module-development.html#mcptool-mcp-mcp">MCPTool：MCP 工具 {#mcp}</a></li>
+<li class="toctree-l2"><a class="reference internal" href="module-development.html#register">注册与错误处理 {#register}</a></li>
+<li class="toctree-l2"><a class="reference internal" href="module-development.html#hook-pipeline">内置流水线顺序（供 Hook 选型） {#pipeline}</a></li>
+<li class="toctree-l2"><a class="reference internal" href="module-development.html#template">完整最小插件模板 {#template}</a></li>
+<li class="toctree-l2"><a class="reference internal" href="module-development.html#test">测试与验证 {#test}</a></li>
+<li class="toctree-l2"><a class="reference internal" href="module-development.html#forbidden">禁止事项 {#forbidden}</a></li>
+<li class="toctree-l2"><a class="reference internal" href="module-development.html#ai-ai-prompt">与 AI 协作的提示词片段 {#ai-prompt}</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="building-site.html">构建文档站</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="building-site.html#env">环境 {#env}</a></li>
+<li class="toctree-l2"><a class="reference internal" href="building-site.html#serve">本地预览（开发文档时推荐） {#serve}</a></li>
+<li class="toctree-l2"><a class="reference internal" href="building-site.html#build">构建静态文件 {#build}</a></li>
+<li class="toctree-l2"><a class="reference internal" href="building-site.html#github-pages-github-pages">GitHub Pages {#github-pages}</a></li>
+<li class="toctree-l2"><a class="reference internal" href="building-site.html#nav-edit">修改目录 {#nav-edit}</a></li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="移动版导航菜单" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">swagger-exp-knife4j</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="页面导航">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">常见问题</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/source_md/faq.md.html" rel="nofollow"> 查看页面源码</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section class="tex2jax_ignore mathjax_ignore" id="id1">
+<h1>常见问题<a class="headerlink" href="#id1" title="Link to this heading"></a></h1>
+<section id="install">
+<h2>安装与运行 {#install}<a class="headerlink" href="#install" title="Link to this heading"></a></h2>
+<p><strong>Q：编译提示无法写入 exe？</strong><br />
+A：关闭正在运行的 <code class="docutils literal notranslate"><span class="pre">report</span> <span class="pre">server</span></code> 或占用该文件的 MCP 进程后重新 <code class="docutils literal notranslate"><span class="pre">go</span> <span class="pre">build</span></code>。</p>
+<p><strong>Q：<code class="docutils literal notranslate"><span class="pre">report</span> <span class="pre">server</span></code> 启动失败，数据库打不开？</strong><br />
+A：检查 <code class="docutils literal notranslate"><span class="pre">--db-uri</span></code> 是否正确；SQLite 首次访问会自动建库。Windows 绝对路径建议 <code class="docutils literal notranslate"><span class="pre">sqlite:///D:/path/to/db.sqlite3</span></code>。</p>
+</section>
+<hr class="docutils" />
+<section id="scan">
+<h2>扫描 {#scan}<a class="headerlink" href="#scan" title="Link to this heading"></a></h2>
+<p><strong>Q：解析不到 swagger.json？</strong><br />
+A：确认 URL 可访问；Knife4j/HTML 页需能拉取到页面内容。可换直连 JSON 地址试 <code class="docutils literal notranslate"><span class="pre">-u</span> <span class="pre">https://host/v3/api-docs</span></code>。</p>
+<p><strong>Q：大量 401 / 超时？</strong><br />
+A：配置 <code class="docutils literal notranslate"><span class="pre">-H</span></code> / <code class="docutils literal notranslate"><span class="pre">-b</span></code> 认证信息，调整 <code class="docutils literal notranslate"><span class="pre">-m</span></code> 超时与 <code class="docutils literal notranslate"><span class="pre">-P</span></code> 并发，必要时加 <code class="docutils literal notranslate"><span class="pre">--delay</span></code>。</p>
+<p><strong>Q：不写库只有统计？</strong><br />
+A：需加 <code class="docutils literal notranslate"><span class="pre">--write-db</span></code> 或 <code class="docutils literal notranslate"><span class="pre">--write-db-uri</span></code> 才会写入 SQLite；否则终端仍会输出 <strong><code class="docutils literal notranslate"><span class="pre">Scan</span> <span class="pre">Finished</span></code></strong> 摘要块（<code class="docutils literal notranslate"><span class="pre">Result</span></code> 含 <code class="docutils literal notranslate"><span class="pre">API</span></code>、<code class="docutils literal notranslate"><span class="pre">Request[ok]</span></code> 等，<code class="docutils literal notranslate"><span class="pre">DumpJson</span></code> 为落盘路径）。</p>
+<p><strong>Q：<code class="docutils literal notranslate"><span class="pre">-q</span></code> 安静模式还看什么？</strong><br />
+A：每个目标仍输出 <strong><code class="docutils literal notranslate"><span class="pre">Scan</span> <span class="pre">Finished</span></code></strong> 块（<code class="docutils literal notranslate"><span class="pre">scan</span> <span class="pre">file</span></code> 有几个 URL 就有几块），以及最后的 <strong><code class="docutils literal notranslate"><span class="pre">Batch</span> <span class="pre">Scan</span> <span class="pre">Finished</span></code></strong>。解析进度（Info）、<code class="docutils literal notranslate"><span class="pre">scan</span> <span class="pre">target</span></code> 分隔线、未授权逐条列表均隐藏；未授权<strong>数量</strong>在 <code class="docutils literal notranslate"><span class="pre">Result</span></code> 的 <code class="docutils literal notranslate"><span class="pre">Unauthorized=</span></code> 中。</p>
+<p><strong>Q：<code class="docutils literal notranslate"><span class="pre">Request[ok]</span></code> 和 <code class="docutils literal notranslate"><span class="pre">Unauthorized</span></code> 怎么算？</strong><br />
+A：<code class="docutils literal notranslate"><span class="pre">Request[ok]</span></code>：请求已发出且收到 HTTP 状态（无 Error）。<code class="docutils literal notranslate"><span class="pre">Request[fail]</span></code>：跳过非 GET/POST、构建或网络错误。<code class="docutils literal notranslate"><span class="pre">Unauthorized</span></code>：状态码不为 0 且 <strong>不是 401</strong> 的响应条数。MCP <code class="docutils literal notranslate"><span class="pre">swagger_scan</span></code> 返回 JSON 字段名不同（如 <code class="docutils literal notranslate"><span class="pre">request_ok</span></code>），语义一致，见 <a class="reference internal" href="mcp-tools.html"><span class="std std-doc">mcp-tools.md</span></a>。</p>
+</section>
+<hr class="docutils" />
+<section id="web-web-report">
+<h2>Web 报告 {#web-report}<a class="headerlink" href="#web-web-report" title="Link to this heading"></a></h2>
+<p><strong>Q：打开 <a class="reference external" href="http://127.0.0.1:7171">http://127.0.0.1:7171</a> 报错 <code class="docutils literal notranslate"><span class="pre">Cannot</span> <span class="pre">read</span> <span class="pre">properties</span> <span class="pre">of</span> <span class="pre">null</span></code>？</strong><br />
+A：升级至最新构建（已修复空 sessions 返回 null）；强刷浏览器缓存。</p>
+<p><strong>Q：左侧没有 Host / API Docs？</strong><br />
+A：先完成至少一次带 <code class="docutils literal notranslate"><span class="pre">--write-db</span></code> 的扫描，且 <code class="docutils literal notranslate"><span class="pre">report</span> <span class="pre">server</span></code> 的 <code class="docutils literal notranslate"><span class="pre">--api-doc-path</span></code>、<code class="docutils literal notranslate"><span class="pre">--db-uri</span></code> 与扫描时一致。</p>
+<p><strong>Q：Knife4j 里先出现 OPTIONS，返回 405，但命令行 POST 正常？</strong><br />
+A：这是浏览器 <strong>CORS 预检</strong>：页面在 <code class="docutils literal notranslate"><span class="pre">http://127.0.0.1:7171</span></code>，若请求直接发到 <code class="docutils literal notranslate"><span class="pre">https://目标站</span></code>，跨域 + JSON 会先发 OPTIONS；目标 API 常不支持 OPTIONS。本工具已把调试请求改走同源代理 <code class="docutils literal notranslate"><span class="pre">/knife4j/&lt;session&gt;/try/...</span></code>。<strong>请重新编译并强刷</strong> Knife4j 页（Ctrl+F5）；Network 里应看到 <code class="docutils literal notranslate"><span class="pre">POST</span> <span class="pre">http://127.0.0.1:7171/knife4j/.../try/api/...</span></code>，而不是直连 <code class="docutils literal notranslate"><span class="pre">https://目标站</span></code>。</p>
+<p><strong>Q：Knife4j 里请求 404，打到 127.0.0.1？</strong><br />
+A：确认 Network 中路径为 <code class="docutils literal notranslate"><span class="pre">/knife4j/&lt;session&gt;/try/...</span></code>；检查 <code class="docutils literal notranslate"><span class="pre">output</span></code> 下 manifest 的 <code class="docutils literal notranslate"><span class="pre">json_url</span></code> 是否正确。</p>
+<p><strong>Q：同一接口在中栏出现多行？</strong><br />
+A：数据库按扫描批次累积历史记录，未做自动去重。启用中栏 <strong>仅最新请求</strong> 后，按 <code class="docutils literal notranslate"><span class="pre">Method</span> <span class="pre">+</span> <span class="pre">API</span> <span class="pre">path</span></code> 仅展示 <code class="docutils literal notranslate"><span class="pre">when</span></code> 最新的一条；计数为 <code class="docutils literal notranslate"><span class="pre">n</span> <span class="pre">/</span> <span class="pre">m</span> <span class="pre">APIs（仅最新）</span></code>。见 <a class="reference internal" href="smart-analysis.html"><span class="std std-doc">响应相似度分析</span></a> §4.5（列表排序与去重）。</p>
+<p><strong>Q：「按相似响应排序」无明显分组？</strong><br />
+A：依赖 <code class="docutils literal notranslate"><span class="pre">response_sim_hash</span></code> 或可用 <code class="docutils literal notranslate"><span class="pre">response_body</span></code>（<code class="docutils literal notranslate"><span class="pre">--write-db</span></code> 且探测成功）。无 body 的失败记录不参与聚类。汉明阈值与限制见 <a class="reference internal" href="smart-analysis.html"><span class="std std-doc">响应相似度分析</span></a>「限制与误差」一节。</p>
+<p><strong>Q：打开详情后页面长时间无响应？</strong><br />
+A：旧版本可能将完整大 body 写入 DOM。当前实现 Raw 预览上限 64 KiB（§4.6）。请使用最新构建并强刷缓存（Ctrl+F5）。</p>
+</section>
+<hr class="docutils" />
+<section id="mcp-mcp">
+<h2>MCP {#mcp}<a class="headerlink" href="#mcp-mcp" title="Link to this heading"></a></h2>
+<p><strong>Q：Cursor 里看不到工具？</strong><br />
+A：确认 <code class="docutils literal notranslate"><span class="pre">mcp</span> <span class="pre">serve</span></code> 路径正确、已重载 MCP；查看 Cursor MCP 日志是否有启动错误。</p>
+<p><strong>Q：list_hosts 为空？</strong><br />
+A：先调用 <code class="docutils literal notranslate"><span class="pre">swagger_scan</span></code> 且 <code class="docutils literal notranslate"><span class="pre">write_db=true</span></code>，或指定与扫描相同的 <code class="docutils literal notranslate"><span class="pre">db_uri</span></code>。</p>
+</section>
+<hr class="docutils" />
+<section id="legal">
+<h2>合法与合规 {#legal}<a class="headerlink" href="#legal" title="Link to this heading"></a></h2>
+<p><strong>Q：能否扫描任意公网地址？</strong><br />
+A：仅在你<strong>已获得书面授权</strong>的范围内使用；未经授权的扫描可能违法。</p>
+<p><a class="reference internal" href="index.html"><span class="std std-doc">返回首页</span></a></p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="页脚">
+        <a href="web-report.html" class="btn btn-neutral float-left" title="Web 报告站" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> 上一页</a>
+        <a href="mcp-tools.html" class="btn btn-neutral float-right" title="swagger-exp-knife4j MCP 工具说明（供大模型 / 开发者）" accesskey="n" rel="next">下一页 <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; 版权所有 2026, swagger-exp-knife4j。</p>
+  </div>
+
+  利用 <a href="https://www.sphinx-doc.org/">Sphinx</a> 构建，使用的 
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">主题</a>
+    由 <a href="https://readthedocs.org">Read the Docs</a> 开发.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

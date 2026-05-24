@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <title>index.rst.txt</title>
+  <style>pre{white-space:pre-wrap;word-wrap:break-word;font-family:Consolas,monospace;}</style>
+</head>
+<body>
+<pre>swagger-exp-knife4j 文档
+========================
+
+面向 **Swagger / Knife4j / OpenAPI** 的接口发现与探测工具。
+
+.. toctree::
+   :maxdepth: 2
+   :caption: 目录
+
+   项目概览 &lt;source_md/introduction&gt;
+   安装与编译 &lt;source_md/installation&gt;
+   Docker 部署 &lt;source_md/docker&gt;
+   快速入门 &lt;source_md/tutorial&gt;
+   scan 扫描 &lt;source_md/commands-scan&gt;
+   report 报告 &lt;source_md/commands-report&gt;
+   mcp 服务 &lt;source_md/commands-mcp&gt;
+   version 版本 &lt;source_md/commands-version&gt;
+   响应相似度分析 &lt;source_md/smart-analysis&gt;
+   Web 报告站 &lt;source_md/web-report&gt;
+   常见问题 &lt;source_md/faq&gt;
+   MCP 工具契约 &lt;source_md/mcp-tools&gt;
+   模块开发与扩展 &lt;source_md/module-development&gt;
+   构建文档站 &lt;source_md/building-site&gt;
+
+技术分析
+--------
+
+响应相似度（SimHash/汉明分组）、Web 列表去重与排序、报文详情 body 上限见 :doc:`source_md/smart-analysis`。
+
+二次开发
+--------
+
+需要自定义扫描逻辑、CLI 或 MCP 工具时，见 :doc:`source_md/module-development`
+（``pkg/extension`` + ``extensions/``）。
+
+.. include:: source_md/index.md
+   :parser: myst_parser.sphinx_
+</pre>
+</body>
+</html>
