@@ -42,6 +42,9 @@ swagger-exp-knife4j scan single -u https://example.com/doc.html --write-db
 swagger-exp-knife4j scan single -u https://example.com/v2/api-docs \
   --write-db-uri sqlite://./data/scan.sqlite3 \
   --output-dir ./output
+
+# 仅转储 OpenAPI JSON，不发起接口探测
+swagger-exp-knife4j scan single -u https://example.com/doc.html --docs-only
 ```
 
 ### 子命令参数
@@ -84,6 +87,7 @@ swagger-exp-knife4j scan file -f targets.txt --write-db
 | `--write-jsonl` | false | 写 JSONL，默认 `result.jsonl` |
 | `--write-jsonl-file` | — | 指定 JSONL 路径 |
 | `--output-dir` | `output` | api-docs 根目录：`{host}/{scope}/api-docs.json` |
+| `--docs-only` | false | 仅解析并转储 OpenAPI JSON 到 `--output-dir`；跳过自动 API 请求；`--write-*` 不生效 |
 
 默认数据库 URI：`sqlite://swagger-scan.sqlite3`
 
@@ -142,6 +146,8 @@ swagger-exp-knife4j scan file -f targets.txt --write-db
 ```
 
 直连 OpenAPI JSON 时无 `Found SwaggerUI` 行。启用 `--write-db` 等后另有 `Write database` 等行。
+
+`--docs-only` 时无 `Request automate` / `Request finished`，改为 `Docs only | skipped automated API requests`；`Scan Finished` 中 `Request[*]` 均为 0。
 
 ### 最终摘要（`Scan Finished`，`-q` 仍显示）
 

@@ -320,6 +320,9 @@ swagger-exp-knife4j<span class="w"> </span>scan<span class="w"> </span>single<sp
 swagger-exp-knife4j<span class="w"> </span>scan<span class="w"> </span>single<span class="w"> </span>-u<span class="w"> </span>https://example.com/v2/api-docs<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>--write-db-uri<span class="w"> </span>sqlite://./data/scan.sqlite3<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>--output-dir<span class="w"> </span>./output
+
+<span class="c1"># 仅转储 OpenAPI JSON，不发起接口探测</span>
+swagger-exp-knife4j<span class="w"> </span>scan<span class="w"> </span>single<span class="w"> </span>-u<span class="w"> </span>https://example.com/doc.html<span class="w"> </span>--docs-only
 </pre></div>
 </div>
 </section>
@@ -407,6 +410,10 @@ swagger-exp-knife4j<span class="w"> </span>scan<span class="w"> </span>single<sp
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">--output-dir</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">output</span></code></p></td>
 <td><p>api-docs 根目录：<code class="docutils literal notranslate"><span class="pre">{host}/{scope}/api-docs.json</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">--docs-only</span></code></p></td>
+<td><p>false</p></td>
+<td><p>仅解析并转储 OpenAPI JSON 到 <code class="docutils literal notranslate"><span class="pre">--output-dir</span></code>；跳过自动 API 请求；<code class="docutils literal notranslate"><span class="pre">--write-*</span></code> 不生效</p></td>
 </tr>
 </tbody>
 </table>
@@ -532,6 +539,7 @@ swagger-exp-knife4j<span class="w"> </span>scan<span class="w"> </span>single<sp
 </pre></div>
 </div>
 <p>直连 OpenAPI JSON 时无 <code class="docutils literal notranslate"><span class="pre">Found</span> <span class="pre">SwaggerUI</span></code> 行。启用 <code class="docutils literal notranslate"><span class="pre">--write-db</span></code> 等后另有 <code class="docutils literal notranslate"><span class="pre">Write</span> <span class="pre">database</span></code> 等行。</p>
+<p><code class="docutils literal notranslate"><span class="pre">--docs-only</span></code> 时无 <code class="docutils literal notranslate"><span class="pre">Request</span> <span class="pre">automate</span></code> / <code class="docutils literal notranslate"><span class="pre">Request</span> <span class="pre">finished</span></code>，改为 <code class="docutils literal notranslate"><span class="pre">Docs</span> <span class="pre">only</span> <span class="pre">|</span> <span class="pre">skipped</span> <span class="pre">automated</span> <span class="pre">API</span> <span class="pre">requests</span></code>；<code class="docutils literal notranslate"><span class="pre">Scan</span> <span class="pre">Finished</span></code> 中 <code class="docutils literal notranslate"><span class="pre">Request[*]</span></code> 均为 0。</p>
 </section>
 <section id="scan-finished-q">
 <h3>最终摘要（<code class="docutils literal notranslate"><span class="pre">Scan</span> <span class="pre">Finished</span></code>，<code class="docutils literal notranslate"><span class="pre">-q</span></code> 仍显示）<a class="headerlink" href="#scan-finished-q" title="Link to this heading"></a></h3>
