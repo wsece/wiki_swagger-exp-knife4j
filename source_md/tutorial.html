@@ -190,7 +190,12 @@
 </li>
 <li class="toctree-l2"><a class="reference internal" href="web-report.html#detail">右侧：报文详情 {#detail}</a></li>
 <li class="toctree-l2"><a class="reference internal" href="web-report.html#scan-tasks">扫描任务下发 {#scan-tasks}</a></li>
-<li class="toctree-l2"><a class="reference internal" href="web-report.html#knife4j-knife4j">Knife4j 集成 {#knife4j}</a></li>
+<li class="toctree-l2"><a class="reference internal" href="web-report.html#knife4j-knife4j">Knife4j 集成 {#knife4j}</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="web-report.html#id4">入口</a></li>
+<li class="toctree-l3"><a class="reference internal" href="web-report.html#id5">两种模式对比</a></li>
+<li class="toctree-l3"><a class="reference internal" href="web-report.html#id6">选型建议</a></li>
+</ul>
+</li>
 <li class="toctree-l2"><a class="reference internal" href="web-report.html#http-urls">HTTP 接口索引 {#urls}</a></li>
 <li class="toctree-l2"><a class="reference internal" href="web-report.html#workflow">推荐操作流程 {#workflow}</a></li>
 <li class="toctree-l2"><a class="reference internal" href="web-report.html#empty">异常与空状态 {#empty}</a></li>
@@ -342,9 +347,9 @@ swagger-exp-knife4j<span class="w"> </span>scan<span class="w"> </span>single<sp
 </pre></div>
 </div>
 <p>2、可在 Web 管理端查看统计信息或下发新任务：</p>
-<p>启动服务，默认连接 <code class="docutils literal notranslate"><span class="pre">sqlite://swagger-scan.sqlite3</span></code> 及联动 <code class="docutils literal notranslate"><span class="pre">./output</span></code> 文件夹下的转储文件。支持通过 <code class="docutils literal notranslate"><span class="pre">server--db-uri</span> </code>或 <code class="docutils literal notranslate"><span class="pre">--api-doc-path</span></code> 参数手工指定。</p>
+<p>启动服务，默认连接 <code class="docutils literal notranslate"><span class="pre">sqlite://swagger-scan.sqlite3</span></code> 及 <code class="docutils literal notranslate"><span class="pre">./output</span></code> 下的转储文件；可用 <code class="docutils literal notranslate"><span class="pre">--db-uri</span></code>、<code class="docutils literal notranslate"><span class="pre">--api-doc-path</span></code> 覆盖。</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>swagger-exp-knife4j<span class="w"> </span>report<span class="w"> </span>server
-swagger-exp-knife4j<span class="w"> </span>report<span class="w"> </span>server--db-uri<span class="w"> </span>sqlite://swagger-scan.sqlite3<span class="w"> </span>--api-doc-path<span class="w"> </span>./output
+swagger-exp-knife4j<span class="w"> </span>report<span class="w"> </span>server<span class="w"> </span>--db-uri<span class="w"> </span>sqlite://swagger-scan.sqlite3<span class="w"> </span>--api-doc-path<span class="w"> </span>./output
 </pre></div>
 </div>
 <p>浏览器访问：<strong><a class="reference external" href="http://127.0.0.1:7171/">http://127.0.0.1:7171/</a></strong></p>
@@ -352,7 +357,7 @@ swagger-exp-knife4j<span class="w"> </span>report<span class="w"> </span>server-
 <li><p>左侧选 <strong>Host</strong> 加载探测记录表</p></li>
 <li><p>中栏可选：<strong>仅最新请求</strong>（按 Method+路径去重）、<strong>按相似响应排序</strong>（基于 SimHash 聚类字段）</p></li>
 <li><p>选中行后右侧查看 Request/Response（body 超过 64 KiB 时仅预览片段）</p></li>
-<li><p><strong>API Docs</strong> 可预览 OpenAPI；<strong>Open Knife4j</strong> 经报告站同源代理转发请求</p></li>
+<li><p><strong>API Docs</strong>：<strong>Open Knife4j</strong> 直连目标域名（便于抓包）；<strong>Proxy mode</strong> 经本机代理（CORS 异常时用）</p></li>
 <li><p>顶部 <strong>下发扫描任务</strong>（默认折叠）提交后续扫描</p></li>
 </ul>
 <p>规格说明：<a class="reference internal" href="smart-analysis.html"><span class="std std-doc">响应智能分析</span></a>；界面说明：<a class="reference internal" href="web-report.html"><span class="std std-doc">Web 报告站</span></a>。</p>

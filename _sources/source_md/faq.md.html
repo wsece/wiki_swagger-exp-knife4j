@@ -45,11 +45,17 @@ A：升级至最新构建（已修复空 sessions 返回 null）；强刷浏览�
 **Q：左侧没有 Host / API Docs？**  
 A：先完成至少一次带 `--write-db` 的扫描，且 `report server` 的 `--api-doc-path`、`--db-uri` 与扫描时一致。
 
+**Q：`report server` 提示端口 7171 已被占用？**  
+A：通常为本机仍在运行的旧 `report server` 或其它进程。换端口启动，例如 `report server --port 7172`；或结束占用进程后重试。Windows 可查：`netstat -ano | findstr :7171`。
+
 **Q：Knife4j 里先出现 OPTIONS，返回 405，但命令行 POST 正常？**  
-A：这是浏览器 **CORS 预检**：页面在 `http://127.0.0.1:7171`，若请求直接发到 `https://目标站`，跨域 + JSON 会先发 OPTIONS；目标 API 常不支持 OPTIONS。本工具已把调试请求改走同源代理 `/knife4j/&lt;session&gt;/try/...`。**请重新编译并强刷** Knife4j 页（Ctrl+F5）；Network 里应看到 `POST http://127.0.0.1:7171/knife4j/.../try/api/...`，而不是直连 `https://目标站`。
+A：浏览器 **CORS 预检**：Knife4j 页在 `http://127.0.0.1:7171`，**Open Knife4j（直连）** 会向 `https://目标站` 发跨域 POST/JSON，可能先 OPTIONS 而目标 API 不支持。改用 **Proxy mode** 或 `report server --knife4j-proxy`，Network 中应看到 `http://127.0.0.1:7171/knife4j/.../try/...`。详见 [Web 报告站 · Knife4j](web-report.md#knife4j)。
+
+**Q：Knife4j 调试时 F12 里不是目标域名，抓包不方便？**  
+A：默认应使用 **Open Knife4j**（直连），Network 显示真实 API 域名。若仍为 `127.0.0.1:7171/knife4j/.../try/...`，说明当前为代理模式——关闭该标签，改点 **Open Knife4j** 而非 **Proxy mode**；并 Ctrl+F5 强刷。
 
 **Q：Knife4j 里请求 404，打到 127.0.0.1？**  
-A：确认 Network 中路径为 `/knife4j/&lt;session&gt;/try/...`；检查 `output` 下 manifest 的 `json_url` 是否正确。
+A：多出现在 **Proxy mode**。确认 Network 路径为 `/knife4j/&lt;session&gt;/try/...`；检查 `output` 下 manifest 的 `json_url` 是否正确。若已用直连仍 404，核对 OpenAPI 中 path 与目标环境是否一致。
 
 **Q：同一接口在中栏出现多行？**  
 A：数据库按扫描批次累积历史记录，未做自动去重。启用中栏 **仅最新请求** 后，按 `Method + API path` 仅展示 `when` 最新的一条；计数为 `n / m APIs（仅最新）`。见 [响应相似度分析](smart-analysis.md) §4.5（列表排序与去重）。

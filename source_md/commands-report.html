@@ -190,7 +190,12 @@
 </li>
 <li class="toctree-l2"><a class="reference internal" href="web-report.html#detail">右侧：报文详情 {#detail}</a></li>
 <li class="toctree-l2"><a class="reference internal" href="web-report.html#scan-tasks">扫描任务下发 {#scan-tasks}</a></li>
-<li class="toctree-l2"><a class="reference internal" href="web-report.html#knife4j-knife4j">Knife4j 集成 {#knife4j}</a></li>
+<li class="toctree-l2"><a class="reference internal" href="web-report.html#knife4j-knife4j">Knife4j 集成 {#knife4j}</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="web-report.html#id4">入口</a></li>
+<li class="toctree-l3"><a class="reference internal" href="web-report.html#id5">两种模式对比</a></li>
+<li class="toctree-l3"><a class="reference internal" href="web-report.html#id6">选型建议</a></li>
+</ul>
+</li>
 <li class="toctree-l2"><a class="reference internal" href="web-report.html#http-urls">HTTP 接口索引 {#urls}</a></li>
 <li class="toctree-l2"><a class="reference internal" href="web-report.html#workflow">推荐操作流程 {#workflow}</a></li>
 <li class="toctree-l2"><a class="reference internal" href="web-report.html#empty">异常与空状态 {#empty}</a></li>
@@ -349,7 +354,7 @@ swagger-exp-knife4j<span class="w"> </span>report<span class="w"> </span>list<sp
 <h2>report server {#report-server}<a class="headerlink" href="#report-server-report-server" title="Link to this heading"></a></h2>
 <section id="id5">
 <h3>功能<a class="headerlink" href="#id5" title="Link to this heading"></a></h3>
-<p>提供本地 HTTP 服务：查询探测记录、报文详情（Request/Response）、列表去重与相似度排序、OpenAPI 预览、Knife4j 同源代理、Web 端扫描任务提交。</p>
+<p>提供本地 HTTP 服务：查询探测记录、报文详情（Request/Response）、列表去重与相似度排序、OpenAPI 预览、Knife4j 在线调试（直连目标或同源代理）、Web 端扫描任务提交。</p>
 </section>
 <section id="id6">
 <h3>示例<a class="headerlink" href="#id6" title="Link to this heading"></a></h3>
@@ -360,6 +365,12 @@ swagger-exp-knife4j<span class="w"> </span>report<span class="w"> </span>server
 swagger-exp-knife4j<span class="w"> </span>report<span class="w"> </span>server<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>--db-uri<span class="w"> </span>sqlite://swagger-scan.sqlite3<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>--api-doc-path<span class="w"> </span>./output
+
+<span class="c1"># 端口被占用时换端口</span>
+swagger-exp-knife4j<span class="w"> </span>report<span class="w"> </span>server<span class="w"> </span>--port<span class="w"> </span><span class="m">7172</span>
+
+<span class="c1"># 全局默认 Knife4j 走同源代理（CORS 回退，见 web-report §Knife4j）</span>
+swagger-exp-knife4j<span class="w"> </span>report<span class="w"> </span>server<span class="w"> </span>--knife4j-proxy
 </pre></div>
 </div>
 </section>
@@ -379,7 +390,7 @@ swagger-exp-knife4j<span class="w"> </span>report<span class="w"> </span>server<
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">--port</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">7171</span></code></p></td>
-<td><p>端口</p></td>
+<td><p>端口；若已被占用，程序会提示改用 <code class="docutils literal notranslate"><span class="pre">--port</span> <span class="pre">&lt;其他端口&gt;</span></code></p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">--db-uri</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">sqlite://swagger-scan.sqlite3</span></code></p></td>
@@ -389,16 +400,21 @@ swagger-exp-knife4j<span class="w"> </span>report<span class="w"> </span>server<
 <td><p><code class="docutils literal notranslate"><span class="pre">./output</span></code></p></td>
 <td><p>api-docs 根目录</p></td>
 </tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">--knife4j-proxy</span></code></p></td>
+<td><p>false</p></td>
+<td><p>为 true 时，Knife4j「调试」默认经同源 <code class="docutils literal notranslate"><span class="pre">/knife4j/&lt;session&gt;/try/...</span></code> 转发（规避浏览器 CORS/OPTIONS）；未指定时 Web 页 <strong>Open Knife4j</strong> 为直连目标域名</p></td>
+</tr>
 </tbody>
 </table>
 </section>
 <section id="id8">
 <h3>启动日志<a class="headerlink" href="#id8" title="Link to this heading"></a></h3>
-<p>启动时在 stderr 打印（<code class="docutils literal notranslate"><span class="pre">Print</span></code>，<code class="docutils literal notranslate"><span class="pre">-q</span></code> 仍可见）：</p>
+<p>绑定成功后在 stderr 打印（<code class="docutils literal notranslate"><span class="pre">Print</span></code>，<code class="docutils literal notranslate"><span class="pre">-q</span></code> 仍可见）：</p>
 <ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">report</span> <span class="pre">server</span> <span class="pre">data</span> <span class="pre">loaded</span></code>：<code class="docutils literal notranslate"><span class="pre">hosts</span></code>、<code class="docutils literal notranslate"><span class="pre">sessions</span></code>、<code class="docutils literal notranslate"><span class="pre">db</span></code>、<code class="docutils literal notranslate"><span class="pre">output</span></code></p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">report</span> <span class="pre">server</span> <span class="pre">listening</span></code>：访问 URL（如 <code class="docutils literal notranslate"><span class="pre">http://127.0.0.1:7171/</span></code>）</p></li>
 </ul>
+<p>端口冲突时<strong>不会</strong>打印 <code class="docutils literal notranslate"><span class="pre">listening</span></code>，并给出 <code class="docutils literal notranslate"><span class="pre">--port</span></code> 换端口提示（见 <a class="reference internal" href="faq.html"><span class="std std-doc">常见问题</span></a> §Web 报告）。</p>
 </section>
 <section id="id9">
 <h3>相关文档<a class="headerlink" href="#id9" title="Link to this heading"></a></h3>

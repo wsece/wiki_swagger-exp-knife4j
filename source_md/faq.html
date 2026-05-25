@@ -190,7 +190,12 @@
 </li>
 <li class="toctree-l2"><a class="reference internal" href="web-report.html#detail">右侧：报文详情 {#detail}</a></li>
 <li class="toctree-l2"><a class="reference internal" href="web-report.html#scan-tasks">扫描任务下发 {#scan-tasks}</a></li>
-<li class="toctree-l2"><a class="reference internal" href="web-report.html#knife4j-knife4j">Knife4j 集成 {#knife4j}</a></li>
+<li class="toctree-l2"><a class="reference internal" href="web-report.html#knife4j-knife4j">Knife4j 集成 {#knife4j}</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="web-report.html#id4">入口</a></li>
+<li class="toctree-l3"><a class="reference internal" href="web-report.html#id5">两种模式对比</a></li>
+<li class="toctree-l3"><a class="reference internal" href="web-report.html#id6">选型建议</a></li>
+</ul>
+</li>
 <li class="toctree-l2"><a class="reference internal" href="web-report.html#http-urls">HTTP 接口索引 {#urls}</a></li>
 <li class="toctree-l2"><a class="reference internal" href="web-report.html#workflow">推荐操作流程 {#workflow}</a></li>
 <li class="toctree-l2"><a class="reference internal" href="web-report.html#empty">异常与空状态 {#empty}</a></li>
@@ -307,10 +312,14 @@ A：<code class="docutils literal notranslate"><span class="pre">Request[ok]</sp
 A：升级至最新构建（已修复空 sessions 返回 null）；强刷浏览器缓存。</p>
 <p><strong>Q：左侧没有 Host / API Docs？</strong><br />
 A：先完成至少一次带 <code class="docutils literal notranslate"><span class="pre">--write-db</span></code> 的扫描，且 <code class="docutils literal notranslate"><span class="pre">report</span> <span class="pre">server</span></code> 的 <code class="docutils literal notranslate"><span class="pre">--api-doc-path</span></code>、<code class="docutils literal notranslate"><span class="pre">--db-uri</span></code> 与扫描时一致。</p>
+<p><strong>Q：<code class="docutils literal notranslate"><span class="pre">report</span> <span class="pre">server</span></code> 提示端口 7171 已被占用？</strong><br />
+A：通常为本机仍在运行的旧 <code class="docutils literal notranslate"><span class="pre">report</span> <span class="pre">server</span></code> 或其它进程。换端口启动，例如 <code class="docutils literal notranslate"><span class="pre">report</span> <span class="pre">server</span> <span class="pre">--port</span> <span class="pre">7172</span></code>；或结束占用进程后重试。Windows 可查：<code class="docutils literal notranslate"><span class="pre">netstat</span> <span class="pre">-ano</span> <span class="pre">|</span> <span class="pre">findstr</span> <span class="pre">:7171</span></code>。</p>
 <p><strong>Q：Knife4j 里先出现 OPTIONS，返回 405，但命令行 POST 正常？</strong><br />
-A：这是浏览器 <strong>CORS 预检</strong>：页面在 <code class="docutils literal notranslate"><span class="pre">http://127.0.0.1:7171</span></code>，若请求直接发到 <code class="docutils literal notranslate"><span class="pre">https://目标站</span></code>，跨域 + JSON 会先发 OPTIONS；目标 API 常不支持 OPTIONS。本工具已把调试请求改走同源代理 <code class="docutils literal notranslate"><span class="pre">/knife4j/&lt;session&gt;/try/...</span></code>。<strong>请重新编译并强刷</strong> Knife4j 页（Ctrl+F5）；Network 里应看到 <code class="docutils literal notranslate"><span class="pre">POST</span> <span class="pre">http://127.0.0.1:7171/knife4j/.../try/api/...</span></code>，而不是直连 <code class="docutils literal notranslate"><span class="pre">https://目标站</span></code>。</p>
+A：浏览器 <strong>CORS 预检</strong>：Knife4j 页在 <code class="docutils literal notranslate"><span class="pre">http://127.0.0.1:7171</span></code>，<strong>Open Knife4j（直连）</strong> 会向 <code class="docutils literal notranslate"><span class="pre">https://目标站</span></code> 发跨域 POST/JSON，可能先 OPTIONS 而目标 API 不支持。改用 <strong>Proxy mode</strong> 或 <code class="docutils literal notranslate"><span class="pre">report</span> <span class="pre">server</span> <span class="pre">--knife4j-proxy</span></code>，Network 中应看到 <code class="docutils literal notranslate"><span class="pre">http://127.0.0.1:7171/knife4j/.../try/...</span></code>。详见 <a class="reference internal" href="web-report.html#knife4j"><span class="std std-ref">Web 报告站 · Knife4j</span></a>。</p>
+<p><strong>Q：Knife4j 调试时 F12 里不是目标域名，抓包不方便？</strong><br />
+A：默认应使用 <strong>Open Knife4j</strong>（直连），Network 显示真实 API 域名。若仍为 <code class="docutils literal notranslate"><span class="pre">127.0.0.1:7171/knife4j/.../try/...</span></code>，说明当前为代理模式——关闭该标签，改点 <strong>Open Knife4j</strong> 而非 <strong>Proxy mode</strong>；并 Ctrl+F5 强刷。</p>
 <p><strong>Q：Knife4j 里请求 404，打到 127.0.0.1？</strong><br />
-A：确认 Network 中路径为 <code class="docutils literal notranslate"><span class="pre">/knife4j/&lt;session&gt;/try/...</span></code>；检查 <code class="docutils literal notranslate"><span class="pre">output</span></code> 下 manifest 的 <code class="docutils literal notranslate"><span class="pre">json_url</span></code> 是否正确。</p>
+A：多出现在 <strong>Proxy mode</strong>。确认 Network 路径为 <code class="docutils literal notranslate"><span class="pre">/knife4j/&lt;session&gt;/try/...</span></code>；检查 <code class="docutils literal notranslate"><span class="pre">output</span></code> 下 manifest 的 <code class="docutils literal notranslate"><span class="pre">json_url</span></code> 是否正确。若已用直连仍 404，核对 OpenAPI 中 path 与目标环境是否一致。</p>
 <p><strong>Q：同一接口在中栏出现多行？</strong><br />
 A：数据库按扫描批次累积历史记录，未做自动去重。启用中栏 <strong>仅最新请求</strong> 后，按 <code class="docutils literal notranslate"><span class="pre">Method</span> <span class="pre">+</span> <span class="pre">API</span> <span class="pre">path</span></code> 仅展示 <code class="docutils literal notranslate"><span class="pre">when</span></code> 最新的一条；计数为 <code class="docutils literal notranslate"><span class="pre">n</span> <span class="pre">/</span> <span class="pre">m</span> <span class="pre">APIs（仅最新）</span></code>。见 <a class="reference internal" href="smart-analysis.html"><span class="std std-doc">响应相似度分析</span></a> §4.5（列表排序与去重）。</p>
 <p><strong>Q：「按相似响应排序」无明显分组？</strong><br />

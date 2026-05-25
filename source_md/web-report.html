@@ -190,7 +190,12 @@
 </li>
 <li class="toctree-l2"><a class="reference internal" href="#detail">右侧：报文详情 {#detail}</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#scan-tasks">扫描任务下发 {#scan-tasks}</a></li>
-<li class="toctree-l2"><a class="reference internal" href="#knife4j-knife4j">Knife4j 集成 {#knife4j}</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#knife4j">Knife4j 集成</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#id5">入口</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id6">两种模式对比</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id7">选型建议</a></li>
+</ul>
+</li>
 <li class="toctree-l2"><a class="reference internal" href="#http-urls">HTTP 接口索引 {#urls}</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#workflow">推荐操作流程 {#workflow}</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#empty">异常与空状态 {#empty}</a></li>
@@ -296,7 +301,7 @@
 <td><p>按 host 汇总 DB 记录；选中后加载该 host 的 API 列表</p></td>
 </tr>
 <tr class="row-odd"><td><p>左侧 API Docs</p></td>
-<td><p>枚举 <code class="docutils literal notranslate"><span class="pre">output/</span></code> 下 <code class="docutils literal notranslate"><span class="pre">api-docs.json</span></code> 会话</p></td>
+<td><p>枚举 <code class="docutils literal notranslate"><span class="pre">output/</span></code> 下 <code class="docutils literal notranslate"><span class="pre">api-docs.json</span></code> 会话；提供 <strong>Open Knife4j</strong> / <strong>Proxy mode</strong> 入口</p></td>
 </tr>
 <tr class="row-even"><td><p>中间表格</p></td>
 <td><p>探测记录列表；工具栏提供 F5/F4 类操作（见 §3）</p></td>
@@ -394,11 +399,78 @@
 </table>
 <p>任务异步执行，写入当前 server 配置的 <code class="docutils literal notranslate"><span class="pre">--db-uri</span></code> 与 <code class="docutils literal notranslate"><span class="pre">--api-doc-path</span></code>。完成后重新选择 Host 即可加载新记录。</p>
 </section>
-<section id="knife4j-knife4j">
-<h2>Knife4j 集成 {#knife4j}<a class="headerlink" href="#knife4j-knife4j" title="Link to this heading"></a></h2>
-<p><strong>入口：</strong> API Docs 列表「Open」，或 <code class="docutils literal notranslate"><span class="pre">/knife4j-doc.html?session=&lt;session_id&gt;</span></code>（<code class="docutils literal notranslate"><span class="pre">session_id</span></code> 通常为 <code class="docutils literal notranslate"><span class="pre">host__scope</span></code>）。</p>
-<p><strong>代理路径：</strong> 调试请求发往同源 <code class="docutils literal notranslate"><span class="pre">http://127.0.0.1:7171/knife4j/&lt;session&gt;/try/...</span></code>，由服务端转发至 manifest 中的真实 API 地址。</p>
-<p><strong>目的：</strong> 避免浏览器对跨域 <code class="docutils literal notranslate"><span class="pre">POST</span> <span class="pre">application/json</span></code> 触发 CORS 预检（OPTIONS）；多数目标 API 不处理 OPTIONS 将导致 405，而 CLI 探测无此约束。</p>
+<section id="knife4j">
+<span id="id4"></span><h2>Knife4j 集成<a class="headerlink" href="#knife4j" title="Link to this heading"></a></h2>
+<section id="id5">
+<h3>入口<a class="headerlink" href="#id5" title="Link to this heading"></a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>控件</p></th>
+<th class="head"><p>位置</p></th>
+<th class="head"><p>行为</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>Open Knife4j</strong></p></td>
+<td><p>API Docs 列表 / OpenAPI 预览区</p></td>
+<td><p>新标签打开 Knife4j，<strong>默认直连目标 API 域名</strong>（便于 Burp 等抓包改包）</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Proxy mode</strong></p></td>
+<td><p>同上（第二按钮）</p></td>
+<td><p>新标签打开 Knife4j，调试请求经报告站同源代理转发</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Open</strong> / <strong>Proxy</strong></p></td>
+<td><p>左侧 API Docs 每条会话</p></td>
+<td><p>与上表等价，分别对应直连 / 代理</p></td>
+</tr>
+</tbody>
+</table>
+<p>等价 URL：</p>
+<ul class="simple">
+<li><p>直连：<code class="docutils literal notranslate"><span class="pre">/knife4j-doc.html?session=&lt;session_id&gt;</span></code></p></li>
+<li><p>代理：<code class="docutils literal notranslate"><span class="pre">/knife4j-doc.html?session=&lt;session_id&gt;&amp;proxy=1</span></code></p></li>
+</ul>
+<p><code class="docutils literal notranslate"><span class="pre">session_id</span></code> 通常为 <code class="docutils literal notranslate"><span class="pre">host__scope</span></code>（与 <code class="docutils literal notranslate"><span class="pre">output/</span></code> 目录对应）。</p>
+</section>
+<section id="id6">
+<h3>两种模式对比<a class="headerlink" href="#id6" title="Link to this heading"></a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>项</p></th>
+<th class="head"><p>Open Knife4j（直连，默认）</p></th>
+<th class="head"><p>Proxy mode（同源代理）</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>F12 / Network 请求 URL</p></td>
+<td><p>目标站，如 <code class="docutils literal notranslate"><span class="pre">https://api.example.com/...</span></code></p></td>
+<td><p>本机，如 <code class="docutils literal notranslate"><span class="pre">http://127.0.0.1:7171/knife4j/&lt;session&gt;/try/...</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>适用场景</p></td>
+<td><p>Burp、Charles 等系统代理抓包；需看到真实 Host</p></td>
+<td><p>目标未配 CORS，浏览器 POST/JSON 触发 OPTIONS 405</p></td>
+</tr>
+<tr class="row-even"><td><p>OpenAPI <code class="docutils literal notranslate"><span class="pre">servers</span></code></p></td>
+<td><p>manifest 解析出的真实 origin</p></td>
+<td><p>相对路径 <code class="docutils literal notranslate"><span class="pre">/knife4j/&lt;session&gt;/try</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>CLI 全局默认</p></td>
+<td><p>是（<code class="docutils literal notranslate"><span class="pre">--knife4j-proxy</span></code> 未指定）</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">report</span> <span class="pre">server</span> <span class="pre">--knife4j-proxy</span></code> 或点 <strong>Proxy mode</strong></p></td>
+</tr>
+</tbody>
+</table>
+<p><strong>直连原理：</strong> OpenAPI 规范中 <code class="docutils literal notranslate"><span class="pre">servers</span></code> 写入真实 API 地址；Knife4j 页内脚本不再把 try-it-out 请求改写为 <code class="docutils literal notranslate"><span class="pre">/knife4j/.../try</span></code>。</p>
+<p><strong>代理原理：</strong> 浏览器仅访问 <code class="docutils literal notranslate"><span class="pre">127.0.0.1:7171</span></code>，由 <code class="docutils literal notranslate"><span class="pre">report</span> <span class="pre">server</span></code> 根据 manifest 的 <code class="docutils literal notranslate"><span class="pre">json_url</span></code> / <code class="docutils literal notranslate"><span class="pre">input_url</span></code> 转发至上游；可吞掉浏览器 OPTIONS 预检，避免部分 API 返回 405。</p>
+</section>
+<section id="id7">
+<h3>选型建议<a class="headerlink" href="#id7" title="Link to this heading"></a></h3>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>需要抓包改包、Network 显示目标域名  → Open Knife4j
+浏览器报 CORS / OPTIONS 405       → Proxy mode 或 report server --knife4j-proxy
+</pre></div>
+</div>
+<p>修改 Knife4j 行为后请 <strong>Ctrl+F5 强刷</strong> 页面，避免旧脚本缓存。</p>
+</section>
 </section>
 <section id="http-urls">
 <h2>HTTP 接口索引 {#urls}<a class="headerlink" href="#http-urls" title="Link to this heading"></a></h2>
@@ -453,7 +525,7 @@
 4. （可选）启用「仅最新请求」
 5. （可选）启用「按相似响应排序」
 6. 选择行查看 Request/Response
-7. （可选）API Docs → Knife4j 经同源代理调试
+7. （可选）API Docs → **Open Knife4j**（直连）或 **Proxy mode**（CORS 回退）
 </pre></div>
 </div>
 </section>
@@ -475,8 +547,14 @@
 <tr class="row-even"><td><p>相似排序无效</p></td>
 <td><p>确认存在响应体或 <code class="docutils literal notranslate"><span class="pre">response_sim_hash</span></code>；失败/空 body 不参与聚类</p></td>
 </tr>
-<tr class="row-odd"><td><p>Knife4j OPTIONS 405</p></td>
-<td><p>确认请求路径为 <code class="docutils literal notranslate"><span class="pre">/knife4j/.../try/...</span></code>；重建并强刷缓存</p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">report</span> <span class="pre">server</span></code> 端口占用</p></td>
+<td><p>关闭旧进程或 <code class="docutils literal notranslate"><span class="pre">report</span> <span class="pre">server</span> <span class="pre">--port</span> <span class="pre">7172</span></code>；详见 <a class="reference internal" href="commands-report.html"><span class="std std-doc">report 命令</span></a></p></td>
+</tr>
+<tr class="row-even"><td><p>Knife4j CORS / OPTIONS 405（直连）</p></td>
+<td><p>改用 <strong>Proxy mode</strong> 或启动时加 <code class="docutils literal notranslate"><span class="pre">--knife4j-proxy</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>Knife4j 404（代理模式）</p></td>
+<td><p>确认 Network 为 <code class="docutils literal notranslate"><span class="pre">/knife4j/&lt;session&gt;/try/...</span></code>；检查 manifest 的 <code class="docutils literal notranslate"><span class="pre">json_url</span></code></p></td>
 </tr>
 </tbody>
 </table>

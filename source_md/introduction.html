@@ -190,7 +190,12 @@
 </li>
 <li class="toctree-l2"><a class="reference internal" href="web-report.html#detail">右侧：报文详情 {#detail}</a></li>
 <li class="toctree-l2"><a class="reference internal" href="web-report.html#scan-tasks">扫描任务下发 {#scan-tasks}</a></li>
-<li class="toctree-l2"><a class="reference internal" href="web-report.html#knife4j-knife4j">Knife4j 集成 {#knife4j}</a></li>
+<li class="toctree-l2"><a class="reference internal" href="web-report.html#knife4j-knife4j">Knife4j 集成 {#knife4j}</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="web-report.html#id4">入口</a></li>
+<li class="toctree-l3"><a class="reference internal" href="web-report.html#id5">两种模式对比</a></li>
+<li class="toctree-l3"><a class="reference internal" href="web-report.html#id6">选型建议</a></li>
+</ul>
+</li>
 <li class="toctree-l2"><a class="reference internal" href="web-report.html#http-urls">HTTP 接口索引 {#urls}</a></li>
 <li class="toctree-l2"><a class="reference internal" href="web-report.html#workflow">推荐操作流程 {#workflow}</a></li>
 <li class="toctree-l2"><a class="reference internal" href="web-report.html#empty">异常与空状态 {#empty}</a></li>
@@ -505,7 +510,7 @@ mcp serve
 <ul class="simple">
 <li><p>仅用于<strong>已获得授权</strong>的目标；请遵守法律法规与单位安全制度。</p></li>
 <li><p>自动探测可能对目标产生压力，请合理设置 <code class="docutils literal notranslate"><span class="pre">--delay</span></code>、<code class="docutils literal notranslate"><span class="pre">-P</span></code> 并发。</p></li>
-<li><p>Knife4j 调试页依赖本机 <code class="docutils literal notranslate"><span class="pre">report</span> <span class="pre">server</span></code>，请求经浏览器发往<strong>真实目标</strong>（非纯离线 mock）。</p></li>
+<li><p>Knife4j 调试页依赖本机 <code class="docutils literal notranslate"><span class="pre">report</span> <span class="pre">server</span></code>；默认 <strong>Open Knife4j</strong> 为浏览器直连目标 API，可选 <strong>Proxy mode</strong> 同源转发（见 <a class="reference internal" href="web-report.html#knife4j"><span class="std std-ref">Web 报告站</span></a>）。</p></li>
 </ul>
 </section>
 <section id="relations">
